@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<title>Tam Quốc Duel v90</title>
+<title>Tam Quốc Duel v91</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:system-ui,sans-serif;background:#0b1120;color:#e2e8f0;overflow-x:hidden}
 #wrap{max-width:560px;margin:0 auto;padding:4px;height:100vh;height:100dvh;display:flex;flex-direction:column}
@@ -1504,6 +1504,12 @@ let stars=LS.get('duel_stars',{});
 let teamFilter='all';
 let enemyPreview=null;
 let endHandled=false;
+/* Reroll doi dich: luu theo tung do kho (preview + luot con lai) - reload / bam lai do kho dang chon khong reset duoc */
+let rerollState=LS.get('duel_reroll',{});
+function saveReroll(){rerollState[difficulty]={left:rerollsLeft,team:enemyPreview?[...enemyPreview]:null};LS.set('duel_reroll',rerollState);}
+function loadReroll(){const s=rerollState[difficulty];
+  rerollsLeft=s?Math.max(0,Math.min(3,s.left|0)):3;
+  enemyPreview=(s&&Array.isArray(s.team)&&s.team.length===5&&s.team.every(id=>HEROES.some(h=>h.id===id)))?[...s.team]:null;}
 
 const STAGES=[
  {name:'1. Nhập môn',enemy:['kiem_binh','cung_binh','thuong_binh','ky_binh','masu'],obj:'rout',desc:'Diệt toàn bộ địch. Ải làm quen: đi ô xanh, chạm địch để xem dự báo rồi Đánh.'},
@@ -1513,7 +1519,7 @@ const STAGES=[
  {name:'5. Rừng rậm',enemy:['menghuo','luxun','masu','vo_duong_phi_binh','cung_binh'],obj:'rout',terra:[[4,6,'F'],[5,6,'F'],[4,3,'F'],[5,3,'F']],desc:'Rừng dày hơn: đứng trong rừng được Def +2, Né +15% nhưng đi tốn 2.'},
  {name:'6. Hỏa công Xích Bích',enemy:['zhouyu','luxun','sunquan','zhoutai','cung_binh'],obj:'survive',rounds:6,desc:'Sống sót qua vòng 6 trước đội hỏa công. Đừng tụm một chỗ gần sông.'},
  {name:'7. Boss Bạch Vũ',enemy:['guanyu','liubei','zhangfei','jiangwei','yueying'],obj:'boss',boss:'guanyu',desc:'Diệt boss Bạch Vũ (Hồn Quan Vũ). Cẩn thận Quyết Đấu kéo tướng lẻ vào đấu tay đôi.'},
- {name:'8. Hộ tống',enemy:['xiahouyuan','ssx','simayi','ho_bao_ky','diaochan'],obj:'protect',desc:'Bảo vệ tướng đầu đội hình trước đội ám sát tốc độ cao.'},
+ {name:'8. Hộ tống',enemy:['ky_binh','ssx','simayi','ho_bao_ky','diaochan'],obj:'protect',desc:'Bảo vệ tướng đầu đội hình trước đội ám sát tốc độ cao.'},
  {name:'9. Giữ thành',enemy:['caocao','xiahoudun','caoren','xunyu','ho_bao_ky'],obj:'hold',rounds:7,terra:[[4,4,'C'],[5,4,'C'],[4,5,'C'],[5,5,'C']],desc:'Giữ cầu/thành tới hết vòng 7: có tướng ta trên cầu hoặc thành là thắng. Thành hồi 10% HP mỗi lượt.'},
  {name:'10. Boss Lăng Thiên',enemy:['lubu','diaochan','dongzhuo','zhangjue','ho_bao_ky'],obj:'boss',boss:'lubu',desc:'Diệt boss Lăng Thiên (Hồn Lữ Bố). Đừng để boss hoá hình ở HP thấp.'},
  {name:'11. Liên quân',enemy:['zhuge','zhouyu','simayi','machao','caoren'],obj:'rout',buff:2,desc:'Đội địch tinh nhuệ được tăng sức. Diệt toàn bộ.'},
@@ -1532,7 +1538,9 @@ function rollEnemyPreview(){
 }
 function currentEnemyTeam(){
   if(mode==='campaign')return [...STAGES[stageIdx].enemy];
-  if(!enemyPreview||enemyPreview.some(id=>picked.includes(id))||enemyPreview.length!==5)rollEnemyPreview();
+  if(!enemyPreview||enemyPreview.length!==5){rollEnemyPreview();saveReroll();}
+  else if(enemyPreview.some(id=>picked.includes(id))&&rerollsLeft>0){rerollsLeft--;rollEnemyPreview();saveReroll();}
+  /* het luot reroll ma trung tuong: giu nguyen doi dich (cho phep trung) - dong duong lach reroll mien phi */
   return [...enemyPreview];
 }
 
@@ -1569,10 +1577,10 @@ function renderPanel(){
   panel.querySelectorAll('button[data-act]').forEach(b=>b.onclick=()=>{
     const a=b.dataset.act,v=b.dataset.v;
     if(a==='mode'){mode=v;LS.set('duel_mode',mode);}
-    if(a==='diff'){difficulty=v;LS.set('duel_difficulty',difficulty);rerollsLeft=3;rollEnemyPreview();}
+    if(a==='diff'&&v!==difficulty){difficulty=v;LS.set('duel_difficulty',difficulty);loadReroll();if(!enemyPreview){rollEnemyPreview();saveReroll();}}
     if(a==='stage'){stageIdx=+v;LS.set('duel_stage',stageIdx);}
     if(a==='filter'){teamFilter=v;}
-    if(a==='reroll'){if(rerollsLeft>0){rerollsLeft--;rollEnemyPreview();}}
+    if(a==='reroll'){if(rerollsLeft>0){rerollsLeft--;rollEnemyPreview();saveReroll();}}
     if(a==='delsave'){LS.del('duel_save');}
     if(a==='continue'){loadSave();return;}
     renderTeamGrid();
@@ -1647,6 +1655,7 @@ window.startBattle=function(){
   if(picked.length!==5){playSfx('invalid',0.5);return;}
   playSfx('start',0.75);playSfx('turn',0.5);
   allyTeam=[...picked];enemyTeam=currentEnemyTeam();
+  if(mode==='free'){enemyPreview=null;rerollsLeft=3;saveReroll();} /* preview da vao tran: lan chon doi sau roll moi + du 3 luot */
   teamSelect.style.display='none';
   LS.del('duel_save');
   newGame(false);applySetup();
@@ -1854,10 +1863,16 @@ if(!LS.get('duel_tutorial_done',false)){
   const coach=document.createElement('div');coach.id='duelCoach';
   document.body.classList.add('duel-coach');
   document.getElementById('mapWrap').before(coach);
-  let step=0;
+  let step=0,lastTxt='';
   const done=()=>{LS.set('duel_tutorial_done',true);coach.remove();document.body.classList.remove('duel-coach');clearInterval(timer);};
+  const placeCoach=()=>{ /* dua coach vao trong overlay chon doi de nut Bo qua khong bi che */
+    if(teamSelect.style.display!=='none'){if(coach.parentNode!==teamSelect)panel.after(coach);}
+    else if(coach.parentNode===teamSelect)document.getElementById('mapWrap').before(coach);
+  };
+  placeCoach();
   const timer=setInterval(()=>{
     if(!document.body.contains(coach)){clearInterval(timer);return;}
+    placeCoach();
     let txt='';
     if(teamSelect.style.display!=='none'){
       txt='👋 <b>Chào chỉ huy!</b> Chọn 5 tướng (bấm ⓘ xem skill). Thứ tự chọn là vị trí xuất phát. Xem đội địch ở trên rồi bấm Vào trận.';
@@ -1867,13 +1882,13 @@ if(!LS.get('duel_tutorial_done',false)){
       else txt='🔥 Đánh thường +34 nộ. Skill tốn 25/35/45/60 nộ. Đủ <b>✨7 điểm hoá hình</b> tướng sẽ hoá hình linh hồn, skill chắc chắn trúng!';
       if(roundNo>=3&&currentUnit.acted)step++;
     }else if(gameStarted&&roundNo>3){done();return;}
-    if(txt)coach.innerHTML='<button id="coachSkip">Bỏ qua</button>'+txt;
-    const sk=document.getElementById('coachSkip');if(sk)sk.onclick=done;
+    if(txt&&txt!==lastTxt){lastTxt=txt;coach.innerHTML='<button id="coachSkip">Bỏ qua</button>'+txt;
+      const sk=document.getElementById('coachSkip');if(sk)sk.onclick=done;}
     if(step>=2)done();
   },600);
 }
 
-rollEnemyPreview();
+loadReroll();if(!enemyPreview){rollEnemyPreview();saveReroll();}
 renderTeamGrid();
 })();
 </script>
