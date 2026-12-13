@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<title>Tam Quốc Duel v87</title>
+<title>Tam Quốc Duel v89</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:system-ui,sans-serif;background:#0b1120;color:#e2e8f0;overflow-x:hidden}
 #wrap{max-width:560px;margin:0 auto;padding:4px;height:100vh;height:100dvh;display:flex;flex-direction:column}
@@ -214,7 +214,7 @@ button:disabled{opacity:.42;filter:grayscale(.7);cursor:not-allowed}
 </style></head><body>
 <div id="wrap">
 <h1>⚔️ TAM QUỐC DUEL</h1>
-<div id="phase"><span id="phaseTxt">🔵 Your Turn</span><span style="margin-left:auto;display:flex;gap:6px"><button id="bgmBtn" onclick="toggleBgm()" title="Bật/tắt nhạc và âm thanh">🎵</button><button id="teamBtn" onclick="openTeamSelect()">👥 Team</button><button id="waitBtn">⏸️ Wait</button><button id="endBtn">⏭️ End</button></span></div><div id="queue" title="Thứ tự Spd"></div><div id="mapWrap"><div id="map"></div><div id="units"></div></div>
+<div id="phase"><span id="phaseTxt">🔵 Lượt của bạn</span><span style="margin-left:auto;display:flex;gap:6px"><button id="bgmBtn" onclick="toggleBgm()" title="Bật/tắt nhạc và âm thanh">🎵</button><button id="teamBtn" onclick="openTeamSelect()">👥 Đội</button><button id="waitBtn">⏭️ Xong lượt</button><button id="endBtn">⏭️ Xong lượt</button></span></div><div id="queue" title="Thứ tự Spd"></div><div id="mapWrap"><div id="map"></div><div id="units"></div></div>
 <div id="info">Chạm tướng để xem.</div>
 
 </div>
@@ -261,7 +261,7 @@ HEROES.forEach(h=>{if(h.troop){h.idle=h.walk[0];h.jump=h.walk.slice(0,4);}});
 const STATS={guanyu:[52,58,34,38,24],yueying:[46,50,36,30,34],zhuge:[44,56,38,26,40],zhangfei:[56,60,28,40,20],lubu:[54,64,36,36,22],caocao:[50,57,35,34,30],zhouyu:[45,58,39,25,36],ssx:[47,55,42,28,26],machao:[50,59,41,32,24],simayi:[46,57,33,29,39],ganning:[48,56,44,27,25],diaochan:[44,52,43,24,33],caoren:[58,52,30,42,28],zhangjue:[44,58,34,24,38],xunyu:[45,54,36,26,40],caiwenji:[50,52,34,28,38],xiahoudun:[56,58,35,36,24],dongzhuo:[58,56,28,38,26],masu:[48,54,38,28,30],liubei:[52,56,36,32,32],menghuo:[56,58,32,34,22],sunquan:[50,56,37,30,34],zhoutai:[52,57,40,30,26],xiahouyuan:[48,56,42,28,26],jiangwei:[48,57,39,29,30],wuguotai:[50,52,33,30,36],luxun:[46,58,38,25,37],yujin:[54,55,34,36,28],kiem_binh:[44,48,34,34,24],cung_binh:[38,47,36,24,26],thuong_binh:[50,46,26,40,24],ky_binh:[42,49,40,28,22],ho_bao_ky:[48,54,42,32,24],vo_duong_phi_binh:[48,50,38,36,30]};
 let units=[],sel=null,turn="ally",busy=false,roundNo=1,initiativeQueue=[],queueIndex=0,currentUnit=null,inspectUnit=null,manualInspectUnit=null,gameStarted=false,gameGen=0,advancing=false,advancingGen=0;
 function mk(id,side,x,y){const h=HEROES.find(v=>v.id===id),s=STATS[id];
- const _hp=Math.ceil(s[0]*1.3);return {id,h,side,x,y,hp:_hp,maxhp:_hp,atk:s[1],spd:s[2],def:s[3],res:s[4],mov:h.mov||3,rage:0,shield:0,shieldT:0,waitStreak:0,done:false,dead:false,moved:false,face:side==='ally'?1:-1,slot:0,extraPhase:false,transCharge:0,transformed:false,transTurns:0,transCountThisActivation:false,riposteT:0,riposteUsedRound:-1,charmedT:0,burnT:0,poisonT:0,slowT:0,defT:0,blindT:0,markT:0,silenceT:0,guardT:0,thornsT:0,undyingT:0,vantageT:0,waryT:0,evadeT:0,evadeVal:0,regenT:0,regenVal:0,atkT:0,atkBuff:0,rooted:false,stunned:false,survived:false,duelWith:null,duelUntil:-1,hasteUsed:false,summoned:false,summonExpire:-1,trapRootRound:-1,trapTriggeredRound:-1};}
+ const _hp=Math.ceil(s[0]*1.5);return {id,h,side,x,y,hp:_hp,maxhp:_hp,atk:s[1],spd:s[2],def:s[3],res:s[4],mov:h.mov||3,rage:0,shield:0,shieldT:0,waitStreak:0,done:false,dead:false,moved:false,face:side==='ally'?1:-1,slot:0,extraPhase:false,transCharge:0,transformed:false,transTurns:0,transCountThisActivation:false,riposteT:0,riposteUsedRound:-1,charmedT:0,burnT:0,poisonT:0,slowT:0,defT:0,blindT:0,markT:0,silenceT:0,guardT:0,thornsT:0,undyingT:0,vantageT:0,waryT:0,evadeT:0,evadeVal:0,regenT:0,regenVal:0,atkT:0,atkBuff:0,rooted:false,stunned:false,survived:false,duelWith:null,duelUntil:-1,hasteUsed:false,summoned:false,summonExpire:-1,trapRootRound:-1,trapTriggeredRound:-1};}
 let allyTeam=['guanyu','lubu','zhuge','zhangfei','ssx'],enemyTeam=['lubu','caocao','simayi','diaochan','zhouyu'];
 const MAP_W=10,MAP_H=10,ALLY_SPAWN=[[2,8],[7,8],[1,7],[4,7],[8,7]],ENEMY_SPAWN=[[7,1],[2,1],[8,2],[5,2],[1,2]];
 function newGame(started=false){gameGen++;advancing=false;traps=[];zones=[];targeting=null;TERRAIN=TERRAIN_ORIG.map(r=>r.split(''));manualInspectUnit=null;gameStarted=started;_endSoundPlayed=false;units=[...allyTeam.map((id,i)=>mk(id,'ally',ALLY_SPAWN[i][0],ALLY_SPAWN[i][1])),...enemyTeam.map((id,i)=>mk(id,'enemy',ENEMY_SPAWN[i][0],ENEMY_SPAWN[i][1]))];units.forEach((u,i)=>u.slot=i);
@@ -454,7 +454,7 @@ function supportForecast(a,d){playSfx('pop',0.45);
  document.getElementById('fcBody').innerHTML='<h2 style="color:#4ade80;margin:0 0 10px;font-size:19px">💚 HỖ TRỢ</h2>'
  +'<div class="fc-top"><span style="color:#7dd3fc">'+a.h.name+'<br>HP '+Math.max(0,a.hp)+'/'+a.maxhp+'<br>🔥'+a.rage+' • '+transChargeText(a)+'</span><span>→</span><span style="color:#86efac">'+d.h.name+'<br>HP '+Math.max(0,d.hp)+'/'+d.maxhp+(d.shield?'<br>🔰'+d.shield:'')+'</span></div>'
  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">'+supportIndices(a).map(ix=>{const waste=supportWaste(a,d,ix),ok=canSkill(a,ix)&&!waste;return '<button class="fcSupport" data-ix="'+ix+'" '+(ok?'':'disabled')+' style="background:#14532d;border-color:#4ade80;color:#dcfce7"><b>S'+(ix+1)+' '+a.h.skills[ix].name+'</b><br>'+(waste?'⚠️ Lãng phí: '+waste:canSkill(a,ix)?'🔥'+skillCost(a,ix):(a.silenceT>0?'🔇 Cấm skill':'Thiếu nộ')+' • 🔥'+skillCost(a,ix))+'<br><span style="font-size:11px;color:#bbf7d0">'+supportPreview(a,d,ix)+'</span></button>';}).join('')+'</div>'
- +'<div style="display:flex;gap:8px;margin-top:8px"><button style="flex:1" id="fcSupNo">Cancel</button></div>';
+ +'<div style="display:flex;gap:8px;margin-top:8px"><button style="flex:1" id="fcSupNo">Huỷ</button></div>';
  document.getElementById('fcSupNo').onclick=()=>{fc.style.display='none';showInspect(d);};
  document.querySelectorAll('.fcSupport').forEach(b=>b.onclick=async()=>{if(busy||a.dead||d.dead||a!==currentUnit||a.extraPhase||a.acted)return;fc.style.display='none';busy=true;window._skillIdx=+b.dataset.ix;await mapSupport(a,d,+b.dataset.ix);busy=false;render();checkEnd();if(turn!=="over")finishCurrent(a);});
 }
@@ -578,7 +578,7 @@ function confirmSpecial(att,ix,payload){playSfx('pop',0.45);
  const fc=document.getElementById('forecast');fc.style.display='flex';
  document.getElementById('fcBody').innerHTML='<h2 style="color:#f59e0b;margin:0 0 10px;font-size:19px">✨ '+att.h.skills[ix].name+'</h2>'
  +'<div class="fc-lines">'+specialConfirmText(att,ix,payload)+'<br>🔥 Tốn '+skillCost(att,ix)+' nộ (đang có '+att.rage+')</div>'
- +'<div style="display:flex;gap:8px"><button style="flex:1;background:#713f12;border-color:#f59e0b;color:#fef3c7" id="fcSpecGo">✨ Tung chiêu</button><button style="flex:1" id="fcSpecNo">Cancel</button></div>';
+ +'<div style="display:flex;gap:8px"><button style="flex:1;background:#713f12;border-color:#f59e0b;color:#fef3c7" id="fcSpecGo">✨ Tung chiêu</button><button style="flex:1" id="fcSpecNo">Huỷ</button></div>';
  document.getElementById('fcSpecNo').onclick=()=>{fc.style.display='none';render();};
  document.getElementById('fcSpecGo').onclick=async()=>{if(busy||att.dead||att!==currentUnit||att.acted||att.extraPhase)return;
   fc.style.display='none';targeting=null;busy=true;await castSpecial(att,ix,payload);busy=false;render();checkEnd();
@@ -587,7 +587,7 @@ function confirmTrapDestroy(att,tr){playSfx('pop',0.45);
  const fc=document.getElementById('forecast');fc.style.display='flex';
  document.getElementById('fcBody').innerHTML='<h2 style="color:#f59e0b;margin:0 0 10px;font-size:19px">🪤 Bẫy địch</h2>'
  +'<div class="fc-lines">Phá bẫy tại ('+(tr.x+1)+','+(tr.y+1)+') bằng đòn thường tầm xa? Tốn lượt hành động, +34 nộ.</div>'
- +'<div style="display:flex;gap:8px"><button style="flex:1" id="fcTrapGo">🏹 Phá bẫy</button><button style="flex:1" id="fcTrapNo">Cancel</button></div>';
+ +'<div style="display:flex;gap:8px"><button style="flex:1" id="fcTrapGo">🏹 Phá bẫy</button><button style="flex:1" id="fcTrapNo">Huỷ</button></div>';
  document.getElementById('fcTrapNo').onclick=()=>{fc.style.display='none';showInspect(att,true);};
  document.getElementById('fcTrapGo').onclick=async()=>{if(busy||att.dead||att!==currentUnit||att.acted)return;
   fc.style.display='none';busy=true;traps=traps.filter(t=>t!==tr);gainRage(att,34);att.acted='attack';att.waitStreak=0;
@@ -774,23 +774,23 @@ function setPhase(){const el=document.getElementById('phaseTxt');
  const wb=document.getElementById('waitBtn'),eb=document.getElementById('endBtn'),can=!!(currentUnit&&currentUnit.side==='ally'&&!busy&&turn!=='over');
  if(wb)wb.disabled=!can;if(eb)eb.disabled=!can;
  const tb=document.getElementById('teamBtn');if(tb){const locked=gameStarted&&turn!=='over';tb.disabled=locked;tb.title=locked?'Đang trong trận — kết thúc trận mới đổi đội':'Đổi đội';tb.style.opacity=locked?'0.45':'';}}
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const wait=ms=>new Promise(r=>setTimeout(r,ms/(window.__duelSpeed||1)));
 function queueState(u){const i=initiativeQueue.indexOf(u);if(u.dead)return'☠️';if(i<0)return'';return '#'+(i+1);}
 function showInspect(u,manual){if(!u)return;inspectUnit=u;if(manual)manualInspectUnit=u;render();
  const isCur=u===currentUnit,canBuff=!!(currentUnit&&!currentUnit.dead&&!u.dead&&currentUnit.side==='ally'&&u.side==='ally'&&!busy&&turn==='ally'&&!currentUnit.extraPhase&&!currentUnit.acted&&hasSupport(currentUnit)&&dist(currentUnit,u)<=rangeOf(currentUnit)),canFight=!!(currentUnit&&!currentUnit.dead&&!u.dead&&currentUnit.side==='ally'&&u.side==='enemy'&&!busy&&turn==='ally'&&!currentUnit.extraPhase&&!currentUnit.acted&&!duelRestricted(currentUnit,u)&&dist(currentUnit,u)<=rangeOf(currentUnit));
  info('<div style="font-size:11.5px;line-height:1.18;max-height:28px;overflow:hidden"><b>'+u.h.name+'</b> '+(u.side==='ally'?'🔵':'🔴')+' HP '+Math.max(0,u.hp)+'/'+u.maxhp+(u.shield?' 🔰'+u.shield:'')+' • Atk '+u.atk+' Spd '+initiativeSpd(u)+' Def '+u.def+' Res '+u.res+' • 🔥'+u.rage+' • '+transChargeText(u)+' • '+queueState(u)+(statusText(u)?' • '+statusText(u):'')+'</div>'
-  +'<div style="display:flex;gap:6px;align-items:center;margin-top:4px;flex-wrap:wrap"><button onclick="showDetail(\''+u.id+'\',\''+u.side+'\')" style="padding:6px 12px;border-radius:8px">📋 Detail</button>'
-  +(canFight?'<button onclick="openForecastTarget(\''+u.id+'\',\''+u.side+'\')" style="padding:6px 12px;border-radius:8px;background:#7f1d1d;color:#fecaca">⚔️ Fight</button>':'')
-  +(canBuff?'<button onclick="openSupportTarget(\''+u.id+'\',\''+u.side+'\')" style="padding:6px 12px;border-radius:8px;background:#14532d;color:#dcfce7">💚 Buff</button>':'')
-  +(isCur&&u.side==='ally'&&u.moved&&!u.done&&!u.extraPhase&&!targeting&&u.trapTriggeredRound!==roundNo?'<button onclick="undoMove()" style="padding:6px 12px;border-radius:8px">↩️ Undo</button>':'')
-  +(isCur&&u.side==='ally'&&!busy&&!u.extraPhase&&!u.acted?specialButtonsHtml(u):'')
+  +'<div style="display:flex;gap:6px;align-items:center;margin-top:4px;flex-wrap:wrap"><button onclick="showDetail(\''+u.id+'\',\''+u.side+'\')" style="padding:6px 12px;border-radius:8px">📋 Chi tiết</button>'
+  +(canFight?'<button onclick="openForecastTarget(\''+u.id+'\',\''+u.side+'\')" style="padding:6px 12px;border-radius:8px;background:#7f1d1d;color:#fecaca">⚔️ Đánh</button>':'')
+  +(canBuff?'<button onclick="openSupportTarget(\''+u.id+'\',\''+u.side+'\')" style="padding:6px 12px;border-radius:8px;background:#14532d;color:#dcfce7">💚 Hỗ trợ</button>':'')
+  +(isCur&&u.side==='ally'&&u.moved&&!u.done&&!u.extraPhase&&!targeting&&u.trapTriggeredRound!==roundNo?'<button onclick="undoMove()" style="padding:6px 12px;border-radius:8px">↩️ Hoàn tác</button>':'')
+  +(isCur&&u.side==='ally'&&!u.dead&&!busy&&!u.extraPhase&&!u.acted?specialButtonsHtml(u):'')
   +(!isCur&&currentUnit&&currentUnit.side==='ally'&&!busy&&!currentUnit.acted&&!currentUnit.extraPhase&&hasSpecial(currentUnit)?'<button class="specBtn" onclick="showInspect(currentUnit,true)" style="padding:6px 12px;border-radius:8px">✨ Skill đặc biệt</button>':'')
   +(targeting?'<button onclick="cancelTargeting()" style="padding:6px 12px;border-radius:8px;background:#7f1d1d;color:#fecaca">✕ Huỷ chọn mục tiêu</button>':'')
-  +'<span style="font-size:11.5px;color:#94a3b8">'+(isCur?(u.side==='ally'?(u.extraPhase?'Đi thêm / Wait':u.moved?'Đánh / Buff / Wait':'Ô xanh: đi'):'AI…'):(currentUnit?'Lượt: '+currentUnit.h.name:''))+'</span></div>');}
+  +'<span style="font-size:11.5px;color:#94a3b8">'+(isCur?(u.side==='ally'?(u.extraPhase?'Đi thêm / Xong lượt':u.moved?'Đánh / Hỗ trợ / Xong lượt':'Ô xanh: đi'):'AI…'):(currentUnit?'Lượt: '+currentUnit.h.name:''))+'</span></div>');}
 window.inspectById=(id,side)=>{const u=units.find(x=>x.id===id&&x.side===side);if(u){playSfx('select',0.35);showInspect(u,true);}};
 window.openForecastTarget=(id,side)=>{const u=units.find(x=>x.id===id&&x.side===side);if(currentUnit&&u&&!currentUnit.dead&&!u.dead&&currentUnit.side==='ally'&&u.side==='enemy'&&!busy&&turn==='ally'&&!currentUnit.extraPhase&&!currentUnit.acted&&!duelRestricted(currentUnit,u)&&dist(currentUnit,u)<=rangeOf(currentUnit))forecast(currentUnit,u);else if(u&&currentUnit&&duelRestricted(currentUnit,u))info('⚔️ Đang Quyết Đấu — chỉ đánh được đối thủ duel, không ai khác đánh vào được tới hết vòng sau.');};
 window.openSupportTarget=(id,side)=>{const u=units.find(x=>x.id===id&&x.side===side);if(currentUnit&&u&&!currentUnit.dead&&!u.dead&&currentUnit.side==='ally'&&u.side==='ally'&&!busy&&turn==='ally'&&!currentUnit.extraPhase&&!currentUnit.acted&&hasSupport(currentUnit)&&dist(currentUnit,u)<=rangeOf(currentUnit))supportForecast(currentUnit,u);};
-function startRound(n){roundNo=n;targeting=null;traps=traps.filter(t=>n<=t.until);zones=zones.filter(z=>n<=z.until);units.forEach(u=>{if(u.summoned&&!u.dead&&n>=u.summonExpire){u.dead=true;u.hp=0;if(u.duelWith){u.duelWith.duelWith=null;u.duelWith.duelUntil=-1;u.duelWith=null;u.duelUntil=-1;}if(u.el)u.el.style.display='none';}if(u.duelWith&&n>u.duelUntil){u.duelWith=null;u.duelUntil=-1;}});units.forEach(u=>{u.done=false;u.moved=false;u.acted=null;u.extraPhase=false;u.extraMove=false;u.transCountThisActivation=false;});
+function startRound(n){if(window.__duelObjectiveRoundCheck&&window.__duelObjectiveRoundCheck(n))return;roundNo=n;targeting=null;traps=traps.filter(t=>n<=t.until);zones=zones.filter(z=>n<=z.until);units.forEach(u=>{if(u.summoned&&!u.dead&&n>=u.summonExpire){u.dead=true;u.hp=0;if(u.duelWith){u.duelWith.duelWith=null;u.duelWith.duelUntil=-1;u.duelWith=null;u.duelUntil=-1;}if(u.el)u.el.style.display='none';}if(u.duelWith&&n>u.duelUntil){u.duelWith=null;u.duelUntil=-1;}});units.forEach(u=>{u.done=false;u.moved=false;u.acted=null;u.extraPhase=false;u.extraMove=false;u.transCountThisActivation=false;});
  buildQueue();queueIndex=0;currentUnit=null;sel=null;turn='ally';render();setPhase();
  if(gameStarted)advanceQueue();else if(initiativeQueue.length){currentUnit=initiativeQueue[0];turn=currentUnit.side;sel=currentUnit.side==='ally'?currentUnit:null;inspectUnit=currentUnit;render();setPhase();}}
 function tickEndActivation(u){if(u.shieldT>0){u.shieldT--;if(u.shieldT<=0)u.shield=0;}if(u.dead)return;
@@ -838,7 +838,7 @@ async function tap(x,y){
  if(!currentUnit||currentUnit.side!=='ally'||busy)return;
  const cur=currentUnit;
  if(u){playSfx('select',0.4);showInspect(u,true);return;}
- if(!cur.moved&&reachable(cur).has(x+','+y)){busy=true;await walk(cur,x,y);busy=false;inspectUnit=cur;render();showInspect(cur);return;}
+ if(!cur.moved&&reachable(cur).has(x+','+y)){busy=true;await walk(cur,x,y);busy=false;if(cur.dead){render();checkEnd();if(turn!=='over')finishCurrent(cur);return;}inspectUnit=cur;render();showInspect(cur);return;}
  const ti=terrAt(x,y);
  info('<b>'+ti.icon+' '+ti.name+'</b>'+(ti.cost>=99?' • Không qua được':ti.cost>1?' • Đi tốn '+ti.cost:'')+(ti.def?' • Def +'+ti.def:'')+(ti.avoid?' • Né +'+ti.avoid+'%':'')+(TERRAIN[y][x]==='C'?' • Hồi 10% HP':''));}
 function unitAtPoint(clientX,clientY){const wrap=document.getElementById('mapWrap'),r=wrap.getBoundingClientRect();if(!r.width||!r.height)return null;
@@ -930,7 +930,7 @@ function counterDmg(d,a){let dmg=dmgCalc(d,a);if(d.vantageT>0)dmg=Math.round(dmg
  if(d.id==='xiahoudun'&&d.transformed&&d.survived)dmg=Math.round(dmg*1.3);
  if(d.id==='menghuo'&&d.transformed&&['F','C'].includes(TERRAIN[d.y][d.x]))dmg=Math.round(dmg*1.25);
  if(d.id==='yujin'&&d.transformed&&!d.moved)dmg=Math.round(dmg*1.25);
- return dmg;}
+ return Math.max(1,Math.round(dmg*0.7));}
 function evadeChance(a,d){let ev=(a.blindT>0?20:0)+10+(spdOf(d)-spdOf(a))*2+terrAt(d.x,d.y).avoid+(d.evadeT>0?(d.evadeVal||20):0);if(adjAllies(d).some(o=>o.id==='xunyu'))ev+=8;
  if(d.id==='yueying'&&adjAllies(d).length)ev+=12;
  if(d.id==='caocao'&&d.transformed&&adjAllies(d).length)ev+=12;
@@ -1034,7 +1034,7 @@ function forecast(a,d){playSfx('pop',0.45);
   if(ss.thornsToAtt)extra=(extra?extra+'<br>':'')+'🌵 Gai phản thêm '+ss.thornsToAtt+' dmg xuyên khiên lên mình (đã tính)';
   if(ss.undyingUsedD)extra=(extra?extra+'<br>':'')+'💀 Địch bất tử còn 1 HP';
   return '<button class="fcSkill" data-ix="'+ix+'" '+(ok?'':'disabled')+'><b>'+(a.h.troop?'Skill':'S'+(ix+1))+' '+sk.name+'</b><br>'+(ok?'🔥'+skillCost(a,ix):(a.silenceT>0?'🔇 Cấm skill':'Thiếu nộ')+' • 🔥'+skillCost(a,ix))+' • <b>'+ss.attTotal+' dmg</b> • Hit <b>'+hitChance(a,d,ix)+'%</b>'+(ss.lethalD?' • ☠️':'')+' • HP địch → '+ss.dHp+(ss.dShield?' 🔰'+ss.dShield:'')+'<br>'+counterTxt+(extra?'<br>'+extra:'')+'<br><span style="font-size:11px;color:#94a3b8">'+fxDesc(a,ix,d)+'</span></button>';}).join('')+'</div>'
- +'<div style="display:flex;gap:8px;margin-top:8px"><button style="flex:1" id="fcGo">⚔️ Fight</button><button style="flex:1" id="fcNo">Cancel</button></div>';
+ +'<div style="display:flex;gap:8px;margin-top:8px"><button style="flex:1" id="fcGo">⚔️ Đánh</button><button style="flex:1" id="fcNo">Huỷ</button></div>';
  document.getElementById('fcNo').onclick=()=>{fc.style.display='none';showInspect(d,true);};
  const goBattle=async ix=>{if(busy||a.dead||d.dead||a!==currentUnit||a.extraPhase||a.acted)return;fc.style.display='none';busy=true;window._skillIdx=ix;await battle(a,d);busy=false;render();checkEnd();if(turn==="over")return;if(a.extraMove&&!a.dead){a.extraMove=false;a.extraPhase=true;a.moved=false;sel=a;inspectUnit=a;render();info('↪️ <b>'+a.h.name+'</b> đi thêm / Wait.');}else finishCurrent(a);};
  document.getElementById('fcGo').onclick=()=>goBattle(null);
@@ -1164,7 +1164,7 @@ async function strike(att,def,attEl,defEl,dir,skillIdx,isCounter){
    stage.appendChild(dn);setTimeout(()=>dn.remove(),1050);
    /* ne khong hoi no */if(def.id==='zhoutai'&&def.transformed)def.hp=Math.min(def.maxhp,def.hp+6);
    if(def.riposteT>0&&def.riposteUsedRound!==roundNo&&!att.dead&&!isCounter){def.riposteUsedRound=roundNo;window._riposteFired=true;
-    const _rd=counterDmg(def,att);gainRage(att,10);const _rl=applyRawDamage(att,_rd);
+    const _rd=Math.max(1,Math.round(counterDmg(def,att)/0.7));gainRage(att,10);const _rl=applyRawDamage(att,_rd);
     (window.__duelRiposteLog=window.__duelRiposteLog||[]).push({def:def.id,att:att.id,dmg:_rd,hpLoss:_rl,round:roundNo});
     const _dn=document.createElement('div');_dn.className='dmg';_dn.textContent='↩️ '+_rd;_dn.style.color='#fde047';_dn.style.left=(attA.cx-30)+'px';_dn.style.top=(attA.torsoY-105)+'px';stage.appendChild(_dn);setTimeout(()=>_dn.remove(),1150);playSfx('crit',0.7);}
    hud(window._ba,window._bd);
@@ -1313,11 +1313,11 @@ async function battle(a,d){
  const reachedA=window._charmBattle?false:gainTransCharge(a,2,'battle'),reachedD=window._charmBattle?false:gainTransCharge(d,2,'battle');render();if(reachedA)await maybeAutoTransform(a,'battle');if(reachedD)await maybeAutoTransform(d,'battle');
 }
 let _endSoundPlayed=false;
-function checkEnd(){units.forEach(u=>{if(u.duelWith&&(u.dead||u.duelWith.dead)){const o=u.duelWith;u.duelWith=null;u.duelUntil=-1;if(o.duelWith===u){o.duelWith=null;o.duelUntil=-1;}}});
+function checkEnd(){if(window.__duelObjectiveEndCheck&&window.__duelObjectiveEndCheck())return;units.forEach(u=>{if(u.duelWith&&(u.dead||u.duelWith.dead)){const o=u.duelWith;u.duelWith=null;u.duelUntil=-1;if(o.duelWith===u){o.duelWith=null;o.duelUntil=-1;}}});
  const al=units.filter(u=>u.side==="ally"&&!u.dead&&!u.summoned).length,en=units.filter(u=>u.side==="enemy"&&!u.dead&&!u.summoned).length;
- if(!en&&!al){if(!_endSoundPlayed){_endSoundPlayed=true;playSfx('win',0.9);duckBgm(2600);}info('🤝 <b>HÒA!</b> Hai phe cùng ngã. <button onclick="newGame(true)">Chơi lại</button>');turn="over";currentUnit=null;sel=null;render();setPhase();return;}
- if(!en){if(!_endSoundPlayed){_endSoundPlayed=true;playSfx('win',0.9);duckBgm(2600);}info('🏆 <b>THẮNG!</b> <button onclick="newGame(true)">Chơi lại</button>');turn="over";currentUnit=null;sel=null;render();setPhase();}
- else if(!al){if(!_endSoundPlayed){_endSoundPlayed=true;playSfx('lose',0.9);duckBgm(2600);}info('💀 <b>THUA!</b> <button onclick="newGame(true)">Chơi lại</button>');turn="over";currentUnit=null;sel=null;render();setPhase();}
+ if(!en&&!al){if(!_endSoundPlayed){_endSoundPlayed=true;playSfx('win',0.9);duckBgm(2600);}info('🤝 <b>HÒA!</b> Hai phe cùng ngã. <button onclick="window.__duelReplay&&window.__duelReplay()">Chơi lại</button>');turn="over";currentUnit=null;sel=null;render();setPhase();return;}
+ if(!en){if(!_endSoundPlayed){_endSoundPlayed=true;playSfx('win',0.9);duckBgm(2600);}info('🏆 <b>THẮNG!</b> <button onclick="window.__duelReplay&&window.__duelReplay()">Chơi lại</button>');turn="over";currentUnit=null;sel=null;render();setPhase();}
+ else if(!al){if(!_endSoundPlayed){_endSoundPlayed=true;playSfx('lose',0.9);duckBgm(2600);}info('💀 <b>THUA!</b> <button onclick="window.__duelReplay&&window.__duelReplay()">Chơi lại</button>');turn="over";currentUnit=null;sel=null;render();setPhase();}
 }
 function maybeAutoEnd(){/* initiative queue: finishCurrent advances */}
 async function aiAct(e){
@@ -1327,16 +1327,16 @@ async function aiAct(e){
  if(rangeOf(e)===2&&!e.acted){const _tr=traps.find(t=>t.side!==e.side&&dist(e,{x:t.x,y:t.y})<=2);const _foeNear=units.some(o=>o.side!==e.side&&!o.dead&&dist(e,o)<=2);
   if(_tr&&!_foeNear&&Math.random()<0.7){traps=traps.filter(t=>t!==_tr);gainRage(e,34);e.acted='attack';info('🏹 <b>'+e.h.name+'</b> phá bẫy bằng đòn thường.');render();await wait(500);return;}}
  const foes=units.filter(u=>u.side==="ally"&&!u.dead&&!duelRestricted(e,u));if(!foes.length)return;
- foes.sort((p,q)=>dist(e,p)-dist(e,q));let target=foes[0];
+ foes.sort((p,q)=>(dist(e,p)-(window.__duelAiTargetBonus?window.__duelAiTargetBonus(e,p):0))-(dist(e,q)-(window.__duelAiTargetBonus?window.__duelAiTargetBonus(e,q):0)));let target=foes[0];
  if(rangeOf(e)===1){const _rf=foes.filter(f=>rangeOf(f)===2||hasSupport(f));if(_rf.length&&dist(e,_rf[0])<=dist(e,target)+2)target=_rf[0];} /* uu tien ap sat tam xa/support */
  const field=distField(target.x,target.y);
  let best=[e.x,e.y],bd=field[e.x+','+e.y]!==undefined?field[e.x+','+e.y]:999;
  if(rangeOf(e)===2){let bs=-1e9;for(const c of reachable(e).values()){const nd=field[c.x+','+c.y];if(nd===undefined)continue;
    const ds=foes.map(f=>Math.abs(c.x-f.x)+Math.abs(c.y-f.y));const md=Math.min(...ds);
-   let sc=-nd*2+terrainValue(c.x,c.y);if(md===2)sc+=42;else if(md===1)sc-=34;else sc-=Math.abs(md-2)*9;
+   let sc=-nd*2+terrainValue(c.x,c.y)+(window.__duelAiTileBonus?window.__duelAiTileBonus(e,c.x,c.y):0);if(md===2)sc+=42;else if(md===1)sc-=34;else sc-=Math.abs(md-2)*9;
    sc-=ds.filter(d=>d===1).length*16;sc-=tileDangerPenalty(e,c.x,c.y);sc-=((c.path||[]).some(([px,py])=>traps.some(t=>t.side!==e.side&&t.x===px&&t.y===py))?25:0);if(sc>bs){bs=sc;best=[c.x,c.y];}}}
  else{let bs=-1e9;for(const c of reachable(e).values()){const nd=field[c.x+','+c.y];if(nd===undefined)continue;
-   const sc=-nd*10+terrainValue(c.x,c.y)-tileDangerPenalty(e,c.x,c.y)-((c.path||[]).some(([px,py])=>traps.some(t=>t.side!==e.side&&t.x===px&&t.y===py))?25:0);
+   const sc=-nd*10+terrainValue(c.x,c.y)+(window.__duelAiTileBonus?window.__duelAiTileBonus(e,c.x,c.y):0)-tileDangerPenalty(e,c.x,c.y)-((c.path||[]).some(([px,py])=>traps.some(t=>t.side!==e.side&&t.x===px&&t.y===py))?25:0);
    if(sc>bs){bs=sc;best=[c.x,c.y];}}}
  if(best[0]!==e.x||best[1]!==e.y)await walk(e,best[0],best[1]);
  render();await wait(260);
@@ -1371,16 +1371,16 @@ async function aiAct(e){
      for(const c of reachable(e).values()){const nd=fld[c.x+','+c.y];if(nd!==undefined&&nd<bd2){bd2=nd;bb=[c.x,c.y];}}}
     if(bb[0]!==e.x||bb[1]!==e.y)await walk(e,bb[0],bb[1]);}
    e.extraPhase=false;render();}
- }else{gainRage(e,10);e.acted='wait';const reachedTrans=(e.waitStreak||0)<1?gainTransCharge(e,1,'wait'):false;e.waitStreak=(e.waitStreak||0)+1;render();if(reachedTrans)await maybeAutoTransform(e,'wait');}
+ }else{gainRage(e,Math.max(0,10-(e.waitStreak||0)*5));e.acted='wait';const reachedTrans=(e.waitStreak||0)<1?gainTransCharge(e,1,'wait'):false;e.waitStreak=(e.waitStreak||0)+1;render();if(reachedTrans)await maybeAutoTransform(e,'wait');}
 }
-async function endCurrentByPlayer(){const u=currentUnit;if(!u||u.dead||u.stunned||u.side!=='ally'||busy||turn==='over')return;busy=true;playSfx('wait',0.5);const noAction=!u.acted;if(noAction)gainRage(u,10);const reachedTrans=noAction&&(u.waitStreak||0)<1?gainTransCharge(u,1,'wait'):false;if(noAction)u.waitStreak=(u.waitStreak||0)+1;const n=u.h.name,r=u.rage,c=u.transCharge||0;if(reachedTrans)await maybeAutoTransform(u,'wait');busy=false;finishCurrent(u);info('⏳ <b>'+n+'</b>'+(noAction?' • 🔥'+r+' • ✨'+c+'/'+TRANS_CHARGE_MAX:'')+(reachedTrans?' • HOÁ HÌNH':'')+'.');}
+async function endCurrentByPlayer(){const u=currentUnit;if(u&&u.dead&&u.side==='ally'&&turn!=='over'){checkEnd();if(turn!=='over')finishCurrent(u);return;}if(!u||u.stunned||u.side!=='ally'||busy||turn==='over')return;busy=true;playSfx('wait',0.5);const noAction=!u.acted;if(noAction)gainRage(u,Math.max(0,10-(u.waitStreak||0)*5));const reachedTrans=noAction&&(u.waitStreak||0)<1?gainTransCharge(u,1,'wait'):false;if(noAction)u.waitStreak=(u.waitStreak||0)+1;const n=u.h.name,r=u.rage,c=u.transCharge||0;if(reachedTrans)await maybeAutoTransform(u,'wait');busy=false;finishCurrent(u);info('⏳ <b>'+n+'</b>'+(noAction?' • 🔥'+r+' • ✨'+c+'/'+TRANS_CHARGE_MAX:'')+(reachedTrans?' • HOÁ HÌNH':'')+'.');}
 async function endTurn(){endCurrentByPlayer();}
 document.getElementById('waitBtn').onclick=endCurrentByPlayer;
 document.getElementById('endBtn').onclick=endCurrentByPlayer;
 let picked=[...allyTeam];
 window.openTeamSelect=()=>{if(gameStarted&&turn!=='over'){playSfx('invalid',0.5);info('🔒 Đang trong trận — kết thúc trận mới đổi đội được.');return;}playSfx('pop',0.5);picked=[...allyTeam];renderTeamGrid();document.getElementById('teamSelect').style.display='block';};
 function renderTeamGrid(){document.getElementById('teamGrid').innerHTML=HEROES.map(h=>{const s=STATS[h.id],ix=picked.indexOf(h.id);
- return '<div class="tcard'+(ix>=0?' sel':'')+'" style="--unit-scale:'+unitScale(h.id)+'" onclick="togglePick(\''+h.id+'\')"><div class="ord">'+(ix+1)+'</div><img src="'+h.idle+'"><b>'+h.name+'</b><span>'+h.title+(h.troop?' • 1 skill':(RANGED.has(h.id)?' • Tầm 2':''))+'</span><span>HP '+Math.ceil(s[0]*1.3)+' Atk '+s[1]+' Spd '+s[2]+'</span><span>Def '+s[3]+' Res '+s[4]+'</span></div>';}).join('');
+ return '<div class="tcard'+(ix>=0?' sel':'')+'" style="--unit-scale:'+unitScale(h.id)+'" onclick="togglePick(\''+h.id+'\')"><div class="ord">'+(ix+1)+'</div><img src="'+h.idle+'"><b>'+h.name+'</b><span>'+h.title+(h.troop?' • 1 skill':(RANGED.has(h.id)?' • Tầm 2':''))+'</span><span>HP '+Math.ceil(s[0]*1.5)+' Atk '+s[1]+' Spd '+s[2]+'</span><span>Def '+s[3]+' Res '+s[4]+'</span></div>';}).join('');
  document.getElementById('startBtn').disabled=picked.length!==5;
  document.getElementById('startBtn').textContent='Vào trận ('+picked.length+'/5)';}
 window.togglePick=id=>{playSfx('select',0.5);const ix=picked.indexOf(id);if(ix>=0)picked.splice(ix,1);else if(picked.length<5)picked.push(id);renderTeamGrid();};
@@ -1461,4 +1461,417 @@ window.__duelBgm=()=>({enabled:bgmEnabled,interacted:bgmInteracted,paused:bgmAud
 updateBgmBtn();
 
 newGame();openTeamSelect();
-</script></body></html>
+</script>
+<style>
+#info{height:auto!important;min-height:66px;max-height:124px;overflow-y:auto!important}
+#queue{height:54px!important}
+.qchip{flex:1 0 40px!important;min-width:40px!important}
+.qchip span{font-size:8px!important}
+#phase button{min-height:40px}
+#info button{min-height:38px}
+#endBtn{display:none!important}
+.duelPanel{max-width:460px;margin:0 auto 10px;background:#111827;border:1px solid #334155;border-radius:12px;padding:10px;color:#e2e8f0;font-size:13px;line-height:1.45}
+.duelPanel b{color:#fde047}
+.duelRow{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.duelRow button{flex:1;min-height:40px;padding:7px 6px;border-radius:9px;border:1px solid #475569;background:#1e293b;color:#e2e8f0;font-weight:800;cursor:pointer}
+.duelRow button.on{background:#713f12;border-color:#eab308;color:#fde047}
+.duelRow button:disabled{opacity:.4}
+.stageBtn{flex:1 0 18%!important}
+.tcard .heroInfoBtn{position:absolute;top:3px;right:3px;width:30px;height:30px;border-radius:50%;border:1px solid #38bdf8;background:#0c4a6e;color:#e0f2fe;font-weight:900;cursor:pointer;z-index:2}
+#duelCoach{position:relative;width:100%;margin:0 0 4px;z-index:5;background:rgba(12,20,38,.96);border:2px solid #eab308;border-radius:14px;padding:10px 12px;color:#fef9c3;font-size:14px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+#duelCoach button{float:right;margin-left:8px;padding:6px 10px;border-radius:8px;border:1px solid #eab308;background:#713f12;color:#fde047;font-weight:900;cursor:pointer}
+#startBtn{position:sticky;bottom:10px;z-index:6;width:min(460px,100%);display:block;margin:12px auto;min-height:52px;font-size:17px}
+body.duel-coach #mapWrap{width:min(100%,calc(100dvh - 246px))!important}
+#duelThreat{position:absolute;inset:0;pointer-events:none;z-index:4}
+#duelThreat div{position:absolute;width:10%;height:10%;background:rgba(220,38,38,.34);border:1px solid rgba(248,113,113,.75);border-radius:5px;box-sizing:border-box}
+</style>
+<script>
+(function(){
+"use strict";
+/* Seeded RNG: save/load restores the dice sequence (anti save-scum) */
+window.__duelRngState=(Date.now()>>>0)||1;
+Math.random=function(){window.__duelRngState=(window.__duelRngState+0x6D2B79F5)>>>0;let t=window.__duelRngState;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};
+let rerollsLeft=3,bossPhaseDone=false;
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+          set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},
+          del(k){try{localStorage.removeItem(k);}catch(e){}}};
+window.__duelSpeed=LS.get('duel_speed',1);
+let mode=LS.get('duel_mode','free');            // free | campaign
+let difficulty=LS.get('duel_difficulty','normal'); // easy | normal | hard
+let stageIdx=Math.min(11,LS.get('duel_stage',0));
+let unlocked=Math.max(1,LS.get('duel_unlocked',1));
+let stars=LS.get('duel_stars',{});
+let teamFilter='all';
+let enemyPreview=null;
+let endHandled=false;
+
+const STAGES=[
+ {name:'1. Nhập môn',enemy:['kiem_binh','cung_binh','thuong_binh','ky_binh','masu'],obj:'rout',desc:'Diệt toàn bộ địch. Ải làm quen: đi ô xanh, chạm địch để xem dự báo rồi Đánh.'},
+ {name:'2. Giữ cầu',enemy:['ssx','zhouyu','cung_binh','kiem_binh','thuong_binh'],obj:'hold',rounds:5,desc:'Giữ cầu: hết vòng 5, có tướng ta đứng trên cầu là thắng. Địch tầm xa sẽ cố đẩy bạn xuống.'},
+ {name:'3. Bảo vệ chủ tướng',enemy:['machao','kiem_binh','cung_binh','ky_binh','diaochan'],obj:'protect',desc:'Tướng đầu đội hình (ô chọn số 1) phải sống sót. Diệt toàn bộ địch.'},
+ {name:'4. Boss Sơn Ngưu',enemy:['zhangfei','caoren','yujin','thuong_binh','caiwenji'],obj:'boss',boss:'zhangfei',desc:'Diệt boss Sơn Ngưu (Hồn Trương Phi) là thắng, không cần diệt hết.'},
+ {name:'5. Rừng rậm',enemy:['menghuo','luxun','masu','vo_duong_phi_binh','zhangjue'],obj:'rout',terra:[[4,6,'F'],[5,6,'F'],[4,3,'F'],[5,3,'F']],desc:'Rừng dày hơn: đứng trong rừng được Def +2, Né +15% nhưng đi tốn 2.'},
+ {name:'6. Hỏa công Xích Bích',enemy:['zhouyu','luxun','sunquan','zhoutai','cung_binh'],obj:'survive',rounds:6,desc:'Sống sót qua vòng 6 trước đội hỏa công. Đừng tụm một chỗ gần sông.'},
+ {name:'7. Boss Bạch Vũ',enemy:['guanyu','liubei','zhangfei','jiangwei','yueying'],obj:'boss',boss:'guanyu',desc:'Diệt boss Bạch Vũ (Hồn Quan Vũ). Cẩn thận Quyết Đấu kéo tướng lẻ vào đấu tay đôi.'},
+ {name:'8. Hộ tống',enemy:['xiahouyuan','ssx','simayi','ho_bao_ky','diaochan'],obj:'protect',desc:'Bảo vệ tướng đầu đội hình trước đội ám sát tốc độ cao.'},
+ {name:'9. Giữ thành',enemy:['caocao','xiahoudun','caoren','xunyu','ho_bao_ky'],obj:'hold',rounds:7,terra:[[4,4,'C'],[5,4,'C'],[4,5,'C'],[5,5,'C']],desc:'Giữ cầu/thành tới hết vòng 7: có tướng ta trên cầu hoặc thành là thắng. Thành hồi 10% HP mỗi lượt.'},
+ {name:'10. Boss Lăng Thiên',enemy:['lubu','diaochan','dongzhuo','zhangjue','ho_bao_ky'],obj:'boss',boss:'lubu',desc:'Diệt boss Lăng Thiên (Hồn Lữ Bố). Đừng để boss hoá hình ở HP thấp.'},
+ {name:'11. Liên quân',enemy:['zhuge','zhouyu','simayi','machao','caoren'],obj:'rout',buff:1,desc:'Đội địch tinh nhuệ được tăng sức. Diệt toàn bộ.'},
+ {name:'12. Chung kết Ngụy Vương',enemy:['caocao','simayi','xiahoudun','xunyu','ho_bao_ky'],obj:'boss',boss:'caocao',buff:1,desc:'Diệt boss Hắc Phong (Hồn Tào Tháo) để phá đảo.'}
+];
+const heroName=id=>{const h=HEROES.find(x=>x.id===id);return h?h.name+' ('+h.title.replace('Hồn: ','')+')':id;};
+const isTroop=id=>!!(HEROES.find(h=>h.id===id)||{}).troop;
+
+function rollEnemyPreview(){
+  const rest=HEROES.map(h=>h.id).filter(id=>!picked.includes(id)).sort(()=>Math.random()-.5);
+  const heroes=rest.filter(id=>!isTroop(id)),troops=rest.filter(isTroop);
+  if(difficulty==='easy'){enemyPreview=heroes.slice(0,4);if(troops.length)enemyPreview.push(troops[0]);}
+  else enemyPreview=heroes.slice(0,5);
+  enemyPreview.sort(()=>Math.random()-.5);
+  return enemyPreview;
+}
+function currentEnemyTeam(){
+  if(mode==='campaign')return [...STAGES[stageIdx].enemy];
+  if(!enemyPreview||enemyPreview.some(id=>picked.includes(id))||enemyPreview.length!==5)rollEnemyPreview();
+  return [...enemyPreview];
+}
+
+/* ---------- Team select UI ---------- */
+const teamSelect=document.getElementById('teamSelect');
+const panel=document.createElement('div');panel.className='duelPanel';panel.id='duelPanel';
+const sub2=teamSelect.querySelector('.sub2');
+sub2.textContent='Chọn 5 quân • thứ tự chọn = vị trí xuất phát (1-2 hàng sau, 3-5 hàng trước) • bấm ⓘ để xem skill';
+sub2.after(panel);
+
+function renderPanel(){
+  const st=STAGES[stageIdx];
+  const enemy=currentEnemyTeam();
+  const save=LS.get('duel_save',null);
+  panel.innerHTML=
+   '<div class="duelRow">'
+   +'<button data-act="mode" data-v="free" class="'+(mode==='free'?'on':'')+'">⚔️ Đấu tự do</button>'
+   +'<button data-act="mode" data-v="campaign" class="'+(mode==='campaign'?'on':'')+'">🗺️ Chiến dịch 12 ải</button></div>'
+   +(mode==='free'
+     ?'<div class="duelRow">'
+      +'<button data-act="diff" data-v="easy" class="'+(difficulty==='easy'?'on':'')+'">Dễ<br><small>4 tướng + 1 lính</small></button>'
+      +'<button data-act="diff" data-v="normal" class="'+(difficulty==='normal'?'on':'')+'">Thường<br><small>5 tướng</small></button>'
+      +'<button data-act="diff" data-v="hard" class="'+(difficulty==='hard'?'on':'')+'">Khó<br><small>5 tướng + tăng sức</small></button></div>'
+     :'<div class="duelRow">'+STAGES.map((s,i)=>'<button class="stageBtn '+(i===stageIdx?'on':'')+'" data-act="stage" data-v="'+i+'" '+(i<unlocked?'':'disabled')+'>'+(i<unlocked?(i+1):'🔒')+(stars[i]?' '+'★'.repeat(stars[i]):'')+'</button>').join('')+'</div>'
+      +'<div><b>'+st.name+'</b> — '+st.desc+'</div>')
+   +'<div style="margin-top:6px">🔴 <b>Đội địch:</b> '+enemy.map(heroName).join(' • ')
+   +(mode==='free'?' <button data-act="reroll" '+(rerollsLeft>0?'':'disabled')+' style="padding:4px 10px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#e2e8f0;font-weight:800;cursor:pointer">🎲 Đổi địch (còn '+rerollsLeft+')</button>':'')
+   +'</div>'
+   +'<div class="duelRow">'
+   +[['all','Tất cả'],['melee','Cận chiến'],['ranged','Tầm xa'],['support','Hỗ trợ'],['troop','Binh chủng']]
+     .map(([v,t])=>'<button data-act="filter" data-v="'+v+'" class="'+(teamFilter===v?'on':'')+'">'+t+'</button>').join('')
+   +'</div>'
+   +(save?'<div class="duelRow"><button data-act="continue">▶ Tiếp tục trận đã lưu (vòng '+save.roundNo+')</button><button data-act="delsave">🗑️ Xoá trận lưu</button></div>':'');
+  panel.querySelectorAll('button[data-act]').forEach(b=>b.onclick=()=>{
+    const a=b.dataset.act,v=b.dataset.v;
+    if(a==='mode'){mode=v;LS.set('duel_mode',mode);}
+    if(a==='diff'){difficulty=v;LS.set('duel_difficulty',difficulty);rerollsLeft=3;rollEnemyPreview();}
+    if(a==='stage'){stageIdx=+v;LS.set('duel_stage',stageIdx);}
+    if(a==='filter'){teamFilter=v;}
+    if(a==='reroll'){if(rerollsLeft>0){rerollsLeft--;rollEnemyPreview();}}
+    if(a==='delsave'){LS.del('duel_save');}
+    if(a==='continue'){loadSave();return;}
+    renderTeamGrid();
+  });
+}
+
+const _origRenderTeamGrid=renderTeamGrid;
+renderTeamGrid=function(){
+  _origRenderTeamGrid();
+  document.querySelectorAll('#teamGrid .tcard').forEach(card=>{
+    const m=(card.getAttribute('onclick')||'').match(/togglePick\('([^']+)'\)/);
+    if(!m)return;const id=m[1];
+    if(!card.querySelector('.heroInfoBtn')){
+      const btn=document.createElement('button');btn.className='heroInfoBtn';btn.textContent='ⓘ';btn.title='Xem skill';
+      btn.onclick=e=>{e.stopPropagation();showHeroDetail(id);};
+      card.appendChild(btn);
+    }
+    let show=true;
+    if(teamFilter==='troop')show=isTroop(id);
+    else if(teamFilter==='ranged')show=RANGED.has(id);
+    else if(teamFilter==='melee')show=!RANGED.has(id)&&!isTroop(id);
+    else if(teamFilter==='support'){const t=mk(id,'ally',0,0);show=t.h.skills.some((sk,ix)=>isSupport(t,ix));}
+    card.style.display=show?'':'none';
+  });
+  const sb=document.getElementById('startBtn');
+  sb.textContent=(mode==='campaign'?('Vào '+STAGES[stageIdx].name):'Vào trận')+' ('+picked.length+'/5)';
+  renderPanel();
+};
+
+window.showHeroDetail=function(id){
+  const u=mk(id,'ally',0,0),pa=passiveOf(u),rng=rangeOf(u);
+  const skills=u.h.skills.map((sk,ix)=>'<div style="margin-top:7px"><b>'+(u.h.troop?'Skill':'S'+(ix+1))+' '+sk.name+'</b> • 🔥'+skillCost(u,ix)+' • Tầm '+rng
+    +(isSupport(u,ix)||SPECIAL_FX.includes(fxOf(u,ix))&&fxOf(u,ix)!=='duel'?'':' • dmg ×'+skillMult(u,ix,false)+(u.h.troop?'':' (hoá ×'+skillMult(u,ix,true)+')'))
+    +'<br><span style="color:#cbd5e1">'+fxDesc(u,ix)+'</span></div>').join('');
+  document.getElementById('detailCard').innerHTML=
+    '<div style="display:flex;gap:10px;align-items:center"><img src="'+u.h.idle+'" style="width:68px;height:54px;object-fit:contain;border-radius:10px;border:2px solid #38bdf8">'
+    +'<div style="flex:1"><b style="color:#fde047;font-size:18px">'+u.h.name+'</b><div style="font-size:13px">'+u.h.title+(rng>1?' • Tầm 2 (trừ Res)':' • Cận chiến')+'</div></div>'
+    +'<button onclick="document.getElementById(\'detail\').style.display=\'none\'">✕</button></div>'
+    +'<div style="font-size:13px;margin-top:8px;line-height:1.5">HP '+u.maxhp+' • Atk '+u.atk+' • Spd '+u.spd+' • Def '+u.def+' • Res '+u.res+'<br>Đi '+u.mov+' ô • Tầm '+rng+' ô'
+    +skills+'<div style="margin-top:9px">✨ <b>'+pa[0]+'</b>: '+pa[1]+(u.h.troop?'':'<br>🔥 '+pa[2])+'</div></div>';
+  document.getElementById('detail').style.display='flex';
+};
+
+/* ---------- Start battle / campaign setup ---------- */
+function applySetup(){
+  const st=mode==='campaign'?STAGES[stageIdx]:null;
+  if(st&&st.terra)st.terra.forEach(([x,y,c])=>{TERRAIN[y][x]=c;});
+  const hard=(mode==='free'&&difficulty==='hard')||(st&&st.buff);
+  if(hard)units.filter(u=>u.side==='enemy').forEach(u=>{
+    u.maxhp=Math.ceil(u.maxhp*1.12);u.hp=u.maxhp;u.atk+=3;u.rage=Math.max(u.rage,25);u.transCharge=Math.max(u.transCharge||0,2);
+  });
+  bossPhaseDone=false;
+  if(st&&st.obj==='boss'){
+    const boss=units.find(u=>u.side==='enemy'&&u.id===st.boss);
+    if(boss){boss.maxhp=Math.ceil(boss.maxhp*1.6);boss.hp=boss.maxhp;boss.atk+=5;boss.rage=50;boss.transCharge=4;addShield(boss,25);
+      units.filter(u=>u.side==='enemy'&&u!==boss&&dist(u,boss)<=2).forEach(u=>addShield(u,18));}
+  }
+  if(st&&st.obj==='protect'){
+    const prot=units.find(u=>u.side==='ally'&&u.slot===0);
+    if(prot){prot.maxhp=Math.ceil(prot.maxhp*1.2);prot.hp=prot.maxhp;addShield(prot,15);}
+  }
+  endHandled=false;
+  paintObjective();
+  render();
+  if(st)info('🗺️ <b>'+st.name+'</b> — '+st.desc);
+  else if(difficulty==='hard')info('🔴 Độ khó <b>Khó</b>: địch +12% HP, +3 Atk, bắt đầu có nộ và điểm hoá hình.');
+}
+window.startBattle=function(){
+  if(picked.length!==5){playSfx('invalid',0.5);return;}
+  playSfx('start',0.75);playSfx('turn',0.5);
+  allyTeam=[...picked];enemyTeam=currentEnemyTeam();
+  teamSelect.style.display='none';
+  LS.del('duel_save');
+  newGame(false);applySetup();
+  gameStarted=true;startRound(1);
+};
+
+function paintObjective(){
+  let bar=document.getElementById('duelObjective');
+  if(!bar){bar=document.createElement('div');bar.id='duelObjective';
+    bar.style.cssText='background:#713f12;border:1px solid #eab308;color:#fef9c3;border-radius:9px;padding:5px 9px;font-size:12.5px;font-weight:700;margin:0 0 4px';
+    document.getElementById('queue').after(bar);}
+  if(mode==='campaign'){const st=STAGES[stageIdx];bar.style.display='';bar.textContent='🎯 '+st.name+': '+st.desc;}
+  else bar.style.display='none';
+}
+/* ---------- Objectives ---------- */
+function finishGame(win,msg){
+  if(turn==='over')return;
+  turn='over';currentUnit=null;sel=null;busy=false;
+  playSfx(win?'win':'lose',0.9);if(window.duckBgm)duckBgm(2600);
+  info(msg+' <button onclick="window.__duelReplay&&window.__duelReplay()">Chơi lại</button>');
+  render();setPhase();
+  onGameOver(win);
+}
+function onGameOver(win){
+  if(endHandled)return;endHandled=true;
+  LS.del('duel_save');
+  if(win&&mode==='campaign'){
+    const alive=units.filter(u=>u.side==='ally'&&!u.dead&&!u.summoned).length;
+    const star=alive>=4?3:alive>=2?2:1;
+    if(!stars[stageIdx]||stars[stageIdx]<star){stars[stageIdx]=star;LS.set('duel_stars',stars);}
+    let newly=false;
+    if(stageIdx+1<12&&unlocked<stageIdx+2){unlocked=stageIdx+2;LS.set('duel_unlocked',unlocked);newly=true;}
+    const el=document.getElementById('info');
+    el.innerHTML+=' <b>'+'★'.repeat(star)+'</b>'+(stageIdx+1>=12?' 🏆 PHÁ ĐẢO!':newly?' Đã mở ải '+(stageIdx+2)+'.':'');
+  }
+}
+window.__duelObjectiveEndCheck=function(){
+  if(mode!=='campaign'||turn==='over'||!gameStarted)return false;
+  const st=STAGES[stageIdx];
+  if(st.obj==='boss'){
+    const boss=units.find(u=>u.side==='enemy'&&u.id===st.boss);
+    if(boss&&boss.dead){finishGame(true,'🏆 <b>THẮNG!</b> Boss '+boss.h.name+' đã ngã.');return true;}
+  }
+  if(st.obj==='protect'){
+    const prot=units.find(u=>u.side==='ally'&&u.slot===0);
+    if(prot&&prot.dead){finishGame(false,'💀 <b>THUA!</b> Chủ tướng '+prot.h.name+' đã ngã.');return true;}
+  }
+  return false;
+};
+window.__duelObjectiveRoundCheck=function(n){
+  if(mode!=='campaign'||turn==='over'||!gameStarted)return false;
+  const st=STAGES[stageIdx];
+  if((st.obj==='survive'||st.obj==='hold')&&n>st.rounds){
+    if(st.obj==='hold'){
+      const onPoint=units.some(u=>u.side==='ally'&&!u.dead&&['B','C'].includes(TERRAIN[u.y][u.x]));
+      if(!onPoint){setTimeout(()=>info('🌉 Hết vòng '+st.rounds+' nhưng chưa có tướng ta trên cầu/thành — chiếm điểm để thắng!'),50);return false;}
+    }
+    finishGame(true,'🏆 <b>THẮNG!</b> Đã giữ vững qua vòng '+st.rounds+'.');
+    return true;
+  }
+  return false;
+};
+const _origCheckEnd=checkEnd;
+checkEnd=function(){
+  _origCheckEnd();
+  if(turn==='over'&&!endHandled){
+    const win=units.filter(u=>u.side==='enemy'&&!u.dead&&!u.summoned).length===0;
+    onGameOver(win);
+  }
+};
+
+/* ---------- Save / load (checkpoint at ally turn start) ---------- */
+const SAVE_FIELDS=['x','y','hp','maxhp','atk','spd','def','res','mov','rage','shield','shieldT','waitStreak','done','dead','moved','face','slot','extraPhase','extraMove','transCharge','transformed','transTurns','riposteT','riposteUsedRound','charmedT','burnT','poisonT','slowT','defT','blindT','markT','silenceT','guardT','thornsT','undyingT','vantageT','waryT','evadeT','evadeVal','regenT','atkT','atkBuff','rooted','stunned','survived','hasteUsed','summoned','summonExpire','trapRootRound','trapTriggeredRound','acted','duelUntil'];
+function serializeUnit(u){
+  const o={id:u.id,side:u.side};
+  SAVE_FIELDS.forEach(k=>o[k]=u[k]);
+  o.duelWith=u.duelWith?{id:u.duelWith.id,side:u.duelWith.side}:null;
+  return o;
+}
+function saveGame(){
+  if(!gameStarted||turn==='over'||busy||!currentUnit||currentUnit.side!=='ally'||currentUnit.moved||currentUnit.acted)return;
+  LS.set('duel_save',{v:1,allyTeam,enemyTeam,roundNo,mode,difficulty,stageIdx,
+    queue:initiativeQueue.map(u=>({id:u.id,side:u.side})),
+    current:{id:currentUnit.id,side:currentUnit.side},
+    units:units.map(serializeUnit),traps,zones,
+    terrain:TERRAIN.map(r=>r.join('')),rngState:window.__duelRngState,bossPhaseDone});
+}
+setInterval(saveGame,1500);
+function loadSave(){
+  const sv=LS.get('duel_save',null);if(!sv)return;
+  mode=sv.mode||'free';difficulty=sv.difficulty||'normal';stageIdx=sv.stageIdx||0;
+  allyTeam=[...sv.allyTeam];enemyTeam=[...sv.enemyTeam];picked=[...sv.allyTeam];
+  teamSelect.style.display='none';
+  newGame(false);
+  // rebuild units incl. summoned
+  const built=sv.units.map(o=>{
+    let u=units.find(x=>x.id===o.id&&x.side===o.side&&x.slot===o.slot);
+    if(!u){u=mk(o.id,o.side,o.x,o.y);units.push(u);}
+    SAVE_FIELDS.forEach(k=>{if(o[k]!==undefined)u[k]=o[k];});
+    u._duelRef=o.duelWith;return u;
+  });
+  units=built;
+  units.forEach(u=>{u.duelWith=u._duelRef?units.find(x=>x.id===u._duelRef.id&&x.side===u._duelRef.side):null;delete u._duelRef;});
+  traps=sv.traps||[];zones=sv.zones||[];
+  if(sv.terrain)TERRAIN=sv.terrain.map(r=>r.split(''));
+  roundNo=sv.roundNo||1;
+  initiativeQueue=sv.queue.map(q=>units.find(u=>u.id===q.id&&u.side===q.side)).filter(Boolean);
+  const ci=initiativeQueue.findIndex(u=>u.id===sv.current.id&&u.side===sv.current.side);
+  queueIndex=ci>=0?ci:0;
+  endHandled=false;gameStarted=true;
+  if(sv.rngState)window.__duelRngState=sv.rngState;
+  bossPhaseDone=!!sv.bossPhaseDone;
+  paintObjective();
+  render();setPhase();
+  info('▶ Đã tải trận lưu — vòng '+roundNo+'.');
+  advanceQueue();
+}
+
+
+/* ---------- Replay keeps stage setup ---------- */
+window.__duelReplay=function(){
+  teamSelect.style.display='none';
+  LS.del('duel_save');
+  newGame(false);applySetup();
+  gameStarted=true;startRound(1);
+};
+/* ---------- AI objective awareness ---------- */
+window.__duelAiTargetBonus=function(e,t){
+  if(mode!=='campaign')return 0;
+  const st=STAGES[stageIdx];let b=0;
+  if(st.obj==='protect'&&t.slot===0)b+=6;
+  if(st.obj==='hold'&&['B','C'].includes(TERRAIN[t.y][t.x]))b+=5;
+  if(st.obj==='boss'){const boss=units.find(u=>u.side==='enemy'&&u.id===st.boss);
+    if(boss&&e!==boss&&dist(t,boss)<=2)b+=4;}
+  return b;
+};
+window.__duelAiTileBonus=function(e,x,y){
+  if(mode!=='campaign')return 0;
+  const st=STAGES[stageIdx];let b=0;
+  if(st.obj==='hold'&&['B','C'].includes(TERRAIN[y][x]))b+=45;
+  if(st.obj==='boss'){
+    const boss=units.find(u=>u.side==='enemy'&&u.id===st.boss);
+    if(boss&&e!==boss){const d=Math.abs(x-boss.x)+Math.abs(y-boss.y);if(d<=2)b+=22;else if(d>=5)b-=18;}
+    if(boss&&e===boss){
+      const alliesNear=units.filter(u=>u.side==='enemy'&&u!==boss&&!u.dead&&Math.abs(u.x-x)+Math.abs(u.y-y)<=2).length;
+      const foesNear=units.filter(u=>u.side==='ally'&&!u.dead&&Math.abs(u.x-x)+Math.abs(u.y-y)<=2).length;
+      b+=alliesNear*16-foesNear*20;
+    }
+  }
+  return b;
+};
+/* Boss phase at 50% HP: shield + transform */
+setInterval(()=>{
+  if(mode!=='campaign'||!gameStarted||turn==='over'||bossPhaseDone)return;
+  const st=STAGES[stageIdx];if(st.obj!=='boss')return;
+  const boss=units.find(u=>u.side==='enemy'&&u.id===st.boss);
+  if(boss&&!boss.dead&&boss.hp<=boss.maxhp*0.5){
+    bossPhaseDone=true;addShield(boss,30);boss.rage=Math.max(boss.rage,70);
+    if(!boss.transformed){boss.transformed=true;boss.transTurns=3;boss.transCharge=TRANS_CHARGE_MAX;}
+    playSfx('fusion',0.85);
+    info('👹 <b>'+boss.h.name+'</b> xuống dưới 50% HP — HOÁ HÌNH + khiên 30!');
+    render();
+  }
+},500);
+/* ---------- Threat overlay ---------- */
+let threatOn=false;
+const threatEl=document.createElement('div');threatEl.id='duelThreat';threatEl.style.display='none';
+document.getElementById('mapWrap').appendChild(threatEl);
+function paintThreat(){
+  if(!threatOn||!gameStarted||turn==='over'){threatEl.style.display='none';return;}
+  const tiles=new Set();
+  units.filter(u=>u.side==='enemy'&&!u.dead).forEach(e=>{
+    const reach=e.rooted||e.duelWith?[{x:e.x,y:e.y}]:[...reachable(e).values()];
+    reach.forEach(c=>{
+      for(let y=0;y<MAP_H;y++)for(let x=0;x<MAP_W;x++){
+        if(Math.abs(x-c.x)+Math.abs(y-c.y)<=rangeOf(e)&&terrAt(x,y).cost<99)tiles.add(x+','+y);
+      }
+    });
+  });
+  threatEl.innerHTML=[...tiles].map(k=>{const[x,y]=k.split(',').map(Number);
+    return '<div style="left:'+(x*10)+'%;top:'+(y*10)+'%"></div>';}).join('');
+  threatEl.style.display='';
+}
+setInterval(paintThreat,800);
+/* ---------- Speed button + labels ---------- */
+const waitBtnEl=document.getElementById('waitBtn');
+const phaseBar=waitBtnEl.parentNode;
+const speedBtn=document.createElement('button');
+function paintSpeed(){speedBtn.textContent='⏩ x'+window.__duelSpeed;speedBtn.title='Tốc độ hoạt cảnh';}
+speedBtn.onclick=()=>{window.__duelSpeed=window.__duelSpeed>=3?1:window.__duelSpeed+1;LS.set('duel_speed',window.__duelSpeed);paintSpeed();};
+paintSpeed();
+const waitBtn=waitBtnEl;
+waitBtn.textContent='⏭️ Xong lượt';
+waitBtn.title='Kết thúc lượt. Chưa hành động thì +10 nộ và +1 điểm hoá hình (lần chờ đầu).';
+phaseBar.insertBefore(speedBtn,waitBtn);
+const threatBtn=document.createElement('button');
+threatBtn.textContent='👁️';threatBtn.title='Hiện vùng nguy hiểm: ô địch đi tới + đánh được lượt sau';
+threatBtn.onclick=()=>{threatOn=!threatOn;threatBtn.style.background=threatOn?'#7f1d1d':'';paintThreat();};
+phaseBar.insertBefore(threatBtn,waitBtn);
+document.getElementById('teamBtn').textContent='👥 Đội';
+
+/* ---------- Tutorial coach (first match) ---------- */
+if(!LS.get('duel_tutorial_done',false)){
+  const coach=document.createElement('div');coach.id='duelCoach';
+  document.body.classList.add('duel-coach');
+  document.getElementById('mapWrap').before(coach);
+  let step=0;
+  const done=()=>{LS.set('duel_tutorial_done',true);coach.remove();document.body.classList.remove('duel-coach');clearInterval(timer);};
+  const timer=setInterval(()=>{
+    if(!document.body.contains(coach)){clearInterval(timer);return;}
+    let txt='';
+    if(teamSelect.style.display!=='none'){
+      txt='👋 <b>Chào chỉ huy!</b> Chọn 5 tướng (bấm ⓘ xem skill). Thứ tự chọn là vị trí xuất phát. Xem đội địch ở trên rồi bấm Vào trận.';
+    }else if(gameStarted&&roundNo<=3&&currentUnit&&currentUnit.side==='ally'&&!busy){
+      if(!currentUnit.moved&&!currentUnit.acted)txt='🔵 Lượt của <b>'+currentUnit.h.name+'</b>. Ô xanh là ô đi được — chạm ô xanh để di chuyển, hoặc chạm thẳng địch trong tầm.';
+      else if(!currentUnit.acted)txt='⚔️ Chạm địch để mở <b>dự báo giao chiến</b>: xem dmg, tỉ lệ trúng, phản đòn trước khi quyết định Đánh hay dùng skill.';
+      else txt='🔥 Đánh thường +34 nộ. Skill tốn 25/35/45/60 nộ. Đủ <b>✨7 điểm hoá hình</b> tướng sẽ hoá hình linh hồn, skill chắc chắn trúng!';
+      if(roundNo>=3&&currentUnit.acted)step++;
+    }else if(gameStarted&&roundNo>3){done();return;}
+    if(txt)coach.innerHTML='<button id="coachSkip">Bỏ qua</button>'+txt;
+    const sk=document.getElementById('coachSkip');if(sk)sk.onclick=done;
+    if(step>=2)done();
+  },600);
+}
+
+rollEnemyPreview();
+renderTeamGrid();
+})();
+</script>
+
+</body></html>
