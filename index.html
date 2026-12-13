@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<title>Tam Quốc Duel v89</title>
+<title>Tam Quốc Duel v90</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:system-ui,sans-serif;background:#0b1120;color:#e2e8f0;overflow-x:hidden}
 #wrap{max-width:560px;margin:0 auto;padding:4px;height:100vh;height:100dvh;display:flex;flex-direction:column}
@@ -812,7 +812,7 @@ async function advanceQueue(){if(!gameStarted||(advancing&&advancingGen===gameGe
    while(queueIndex<initiativeQueue.length&&initiativeQueue[queueIndex].dead){initiativeQueue[queueIndex].done=true;queueIndex++;}
    if(queueIndex>=initiativeQueue.length){nextRound=true;break;}
    const u=initiativeQueue[queueIndex];currentUnit=u;turn=u.side;sel=u.side==='ally'?u:null;inspectUnit=(u.side==='enemy'&&manualInspectUnit&&!manualInspectUnit.dead&&units.includes(manualInspectUnit))?manualInspectUnit:u;u.done=false;u.moved=false;u.acted=null;u.extraPhase=false;u.transCountThisActivation=!!u.transformed;
-   const notes=startActivationEffects(u);render();setPhase();checkEnd();if(turn==='over')break;
+   const notes=window.__duelSkipStartFx?(window.__duelSkipStartFx=false,[]):startActivationEffects(u);render();setPhase();checkEnd();if(turn==='over')break;
    if(u.dead){busy=true;setPhase();info('☠️ <b>'+u.h.name+'</b> ngã.');await wait(450);finishCurrent(u,true);continue;}
    if(u.stunned){busy=true;setPhase();u.stunned=false;gainRage(u,15);const reachedTrans=gainTransCharge(u,1,'stunned-wait');if(inspectUnit===u)info('💫 <b>'+u.h.name+'</b> choáng.');else if(inspectUnit)showInspect(inspectUnit);playSfx('invalid',0.45);await wait(650);if(reachedTrans)await maybeAutoTransform(u,'stunned-wait');finishCurrent(u,true);continue;}
    if(u.charmedT>0){busy=true;setPhase();u.charmedT=0;playSfx('magic2',0.6);info('💗 <b>'+u.h.name+'</b> bị Mê Hoặc — mất lượt'+(u.transformed?' (hoá hình: không tự đánh)':'')+'.');render();await wait(650);if(gen!==gameGen)return;
@@ -1510,13 +1510,13 @@ const STAGES=[
  {name:'2. Giữ cầu',enemy:['ssx','zhouyu','cung_binh','kiem_binh','thuong_binh'],obj:'hold',rounds:5,desc:'Giữ cầu: hết vòng 5, có tướng ta đứng trên cầu là thắng. Địch tầm xa sẽ cố đẩy bạn xuống.'},
  {name:'3. Bảo vệ chủ tướng',enemy:['machao','kiem_binh','cung_binh','ky_binh','diaochan'],obj:'protect',desc:'Tướng đầu đội hình (ô chọn số 1) phải sống sót. Diệt toàn bộ địch.'},
  {name:'4. Boss Sơn Ngưu',enemy:['zhangfei','caoren','yujin','thuong_binh','caiwenji'],obj:'boss',boss:'zhangfei',desc:'Diệt boss Sơn Ngưu (Hồn Trương Phi) là thắng, không cần diệt hết.'},
- {name:'5. Rừng rậm',enemy:['menghuo','luxun','masu','vo_duong_phi_binh','zhangjue'],obj:'rout',terra:[[4,6,'F'],[5,6,'F'],[4,3,'F'],[5,3,'F']],desc:'Rừng dày hơn: đứng trong rừng được Def +2, Né +15% nhưng đi tốn 2.'},
+ {name:'5. Rừng rậm',enemy:['menghuo','luxun','masu','vo_duong_phi_binh','cung_binh'],obj:'rout',terra:[[4,6,'F'],[5,6,'F'],[4,3,'F'],[5,3,'F']],desc:'Rừng dày hơn: đứng trong rừng được Def +2, Né +15% nhưng đi tốn 2.'},
  {name:'6. Hỏa công Xích Bích',enemy:['zhouyu','luxun','sunquan','zhoutai','cung_binh'],obj:'survive',rounds:6,desc:'Sống sót qua vòng 6 trước đội hỏa công. Đừng tụm một chỗ gần sông.'},
  {name:'7. Boss Bạch Vũ',enemy:['guanyu','liubei','zhangfei','jiangwei','yueying'],obj:'boss',boss:'guanyu',desc:'Diệt boss Bạch Vũ (Hồn Quan Vũ). Cẩn thận Quyết Đấu kéo tướng lẻ vào đấu tay đôi.'},
  {name:'8. Hộ tống',enemy:['xiahouyuan','ssx','simayi','ho_bao_ky','diaochan'],obj:'protect',desc:'Bảo vệ tướng đầu đội hình trước đội ám sát tốc độ cao.'},
  {name:'9. Giữ thành',enemy:['caocao','xiahoudun','caoren','xunyu','ho_bao_ky'],obj:'hold',rounds:7,terra:[[4,4,'C'],[5,4,'C'],[4,5,'C'],[5,5,'C']],desc:'Giữ cầu/thành tới hết vòng 7: có tướng ta trên cầu hoặc thành là thắng. Thành hồi 10% HP mỗi lượt.'},
  {name:'10. Boss Lăng Thiên',enemy:['lubu','diaochan','dongzhuo','zhangjue','ho_bao_ky'],obj:'boss',boss:'lubu',desc:'Diệt boss Lăng Thiên (Hồn Lữ Bố). Đừng để boss hoá hình ở HP thấp.'},
- {name:'11. Liên quân',enemy:['zhuge','zhouyu','simayi','machao','caoren'],obj:'rout',buff:1,desc:'Đội địch tinh nhuệ được tăng sức. Diệt toàn bộ.'},
+ {name:'11. Liên quân',enemy:['zhuge','zhouyu','simayi','machao','caoren'],obj:'rout',buff:2,desc:'Đội địch tinh nhuệ được tăng sức. Diệt toàn bộ.'},
  {name:'12. Chung kết Ngụy Vương',enemy:['caocao','simayi','xiahoudun','xunyu','ho_bao_ky'],obj:'boss',boss:'caocao',buff:1,desc:'Diệt boss Hắc Phong (Hồn Tào Tháo) để phá đảo.'}
 ];
 const heroName=id=>{const h=HEROES.find(x=>x.id===id);return h?h.name+' ('+h.title.replace('Hồn: ','')+')':id;};
@@ -1620,9 +1620,12 @@ window.showHeroDetail=function(id){
 function applySetup(){
   const st=mode==='campaign'?STAGES[stageIdx]:null;
   if(st&&st.terra)st.terra.forEach(([x,y,c])=>{TERRAIN[y][x]=c;});
-  const hard=(mode==='free'&&difficulty==='hard')||(st&&st.buff);
+  const hard=(mode==='free'&&difficulty==='hard')||(st&&st.buff===1);
   if(hard)units.filter(u=>u.side==='enemy').forEach(u=>{
     u.maxhp=Math.ceil(u.maxhp*1.12);u.hp=u.maxhp;u.atk+=3;u.rage=Math.max(u.rage,25);u.transCharge=Math.max(u.transCharge||0,2);
+  });
+  if(st&&st.buff===2)units.filter(u=>u.side==='enemy').forEach(u=>{
+    u.maxhp=Math.ceil(u.maxhp*1.06);u.hp=u.maxhp;u.atk+=1;u.rage=Math.max(u.rage,10);
   });
   bossPhaseDone=false;
   if(st&&st.obj==='boss'){
@@ -1632,7 +1635,7 @@ function applySetup(){
   }
   if(st&&st.obj==='protect'){
     const prot=units.find(u=>u.side==='ally'&&u.slot===0);
-    if(prot){prot.maxhp=Math.ceil(prot.maxhp*1.2);prot.hp=prot.maxhp;addShield(prot,15);}
+    if(prot){const lb=stageIdx===7?{hp:1.3,sh:25}:{hp:1.2,sh:15};prot.maxhp=Math.ceil(prot.maxhp*lb.hp);prot.hp=prot.maxhp;addShield(prot,lb.sh);}
   }
   endHandled=false;
   paintObjective();
@@ -1698,7 +1701,7 @@ window.__duelObjectiveRoundCheck=function(n){
   const st=STAGES[stageIdx];
   if((st.obj==='survive'||st.obj==='hold')&&n>st.rounds){
     if(st.obj==='hold'){
-      const onPoint=units.some(u=>u.side==='ally'&&!u.dead&&['B','C'].includes(TERRAIN[u.y][u.x]));
+      const onPoint=units.some(u=>u.side==='ally'&&!u.dead&&u.y>=2&&u.y<=7&&['B','C'].includes(TERRAIN[u.y][u.x]));
       if(!onPoint){setTimeout(()=>info('🌉 Hết vòng '+st.rounds+' nhưng chưa có tướng ta trên cầu/thành — chiếm điểm để thắng!'),50);return false;}
     }
     finishGame(true,'🏆 <b>THẮNG!</b> Đã giữ vững qua vòng '+st.rounds+'.');
@@ -1729,7 +1732,7 @@ function saveGame(){
     queue:initiativeQueue.map(u=>({id:u.id,side:u.side})),
     current:{id:currentUnit.id,side:currentUnit.side},
     units:units.map(serializeUnit),traps,zones,
-    terrain:TERRAIN.map(r=>r.join('')),rngState:window.__duelRngState,bossPhaseDone});
+    terrain:TERRAIN.map(r=>r.join('')),rngState:window.__duelRngState,bossPhaseDone,fxDone:true});
 }
 setInterval(saveGame,1500);
 function loadSave(){
@@ -1759,6 +1762,7 @@ function loadSave(){
   paintObjective();
   render();setPhase();
   info('▶ Đã tải trận lưu — vòng '+roundNo+'.');
+  window.__duelSkipStartFx=sv.fxDone!==false;
   advanceQueue();
 }
 
@@ -1774,7 +1778,7 @@ window.__duelReplay=function(){
 window.__duelAiTargetBonus=function(e,t){
   if(mode!=='campaign')return 0;
   const st=STAGES[stageIdx];let b=0;
-  if(st.obj==='protect'&&t.slot===0)b+=6;
+  if(st.obj==='protect'&&t.slot===0)b+=stageIdx===7?4:6;
   if(st.obj==='hold'&&['B','C'].includes(TERRAIN[t.y][t.x]))b+=5;
   if(st.obj==='boss'){const boss=units.find(u=>u.side==='enemy'&&u.id===st.boss);
     if(boss&&e!==boss&&dist(t,boss)<=2)b+=4;}
