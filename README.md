@@ -4,4 +4,4 @@ Game chiến thuật kiểu FEH (Fire Emblem Heroes) — một file HTML duy nh�
 
 **Chơi ngay:** https://bdcc0000-a11y.github.io/tam-quoc-duel/
 
-Bản hiện tại: v59 — VFX đạn bay + vệt chém đúng hướng cả 2 phía, di chuyển đúng hướng, hết đi xuyên/đi vô hạn.
+Bản hiện tại: v66 — nhạc Linh Hồn + buff chỉ chọn phe mình, tung đủ 5 frame đánh rồi mới ra effect skill.
